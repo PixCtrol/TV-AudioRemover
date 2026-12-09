@@ -60,7 +60,7 @@ If you find this project useful, please consider giving a star ⭐️~
 
 ## 📺 **Intro Video**
 
-![Intro video](assets/intro-video.mp4)
+https://github.com/user-attachments/assets/0d163a88-6142-4e27-8130-222e8f73c81d
 
 For comparison with other methods, visit [Demo Page](https://yjx-research.github.io/TV-AudioRemover/).
 
