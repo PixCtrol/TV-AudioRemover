@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/PixCtrol/TV-AudioRemover" style="text-decoration:none"><img src="https://img.shields.io/badge/GitHub-Code-blue.svg?logo=github&logoColor=white" alt="GitHub Repository"/></a>
   &nbsp;
-  <img src="https://img.shields.io/badge/Models-Coming%20Soon-ffd21e.svg?logo=huggingface&logoColor=black" alt="Hugging Face Models Coming Soon"/>
+  <a href="https://huggingface.co/YJX-Xiaomi/TV-AudioRemover-Lite" style="text-decoration:none"><img src="https://img.shields.io/badge/HuggingFace-TV--AudioRemover--Lite-ffd21e.svg?logo=huggingface&logoColor=black" alt="Hugging Face Model"/></a>
 </p>
 
 </div>
@@ -22,8 +22,8 @@ If you find this project useful, please consider giving a star ⭐️~
 
 - [x] **[Technical report](https://arxiv.org/abs/2609.25864)** — Released on arXiv with the full method, data construction pipeline, evaluation benchmark, and experimental results.
 - [x] **[Demo Page](https://yjx-research.github.io/TV-AudioRemover/)** — Available with intuitive side-by-side target sound removal comparisons between TV-AudioRemover and all evaluated baseline models.
-- [ ] **Inference code** — Coming soon.
-- [ ] **Model weights** — Coming soon.
+- [x] **Inference code** — Released for TV-AudioRemover-Lite (159M), the lightweight open-source variant. See [Installation](#-installation) and [Quick Start](#-quick-start) below.
+- [x] **Model weights (Lite)** — [TV-AudioRemover-Lite](https://huggingface.co/PixCtrol/TV-AudioRemover-Lite) released on Hugging Face (159M parameters, <10% performance gap vs. full model on most metrics).
 - [ ] **AV-Remove-Bench** — Coming soon, including the benchmark samples and evaluation protocol.
 
 
@@ -55,6 +55,14 @@ If you find this project useful, please consider giving a star ⭐️~
     *Equal contribution &nbsp;&nbsp; †Corresponding author
 </div>
 </div>
+
+<hr style="border: none; border-top: 3px solid #333; margin: 16px 0;">
+
+## 📺 **Intro Video**
+
+![Intro video](assets/intro-video.mp4)
+
+For comparison with other methods, visit [Demo Page](https://yjx-research.github.io/TV-AudioRemover/).
 
 <hr style="border: none; border-top: 3px solid #333; margin: 16px 0;">
 
@@ -124,6 +132,15 @@ We present **AV-Remove-Bench**, An audio-visual target removal benchmark with co
 **Evaluation Protocol:**
 - *Objective metrics*: Target Source Suppression Ratio (TSSR), Preserved Source Fidelity (PSF), IS, SAJ Overall, IB-AV, DeSync
 - *MLLM-based judging*: Gemini 2.5 Pro scores four aspects (visual target removal, video fidelity, audio target removal, preserved audio fidelity) on a 1–5 scale
+
+### Dataset Examples
+
+<div align="center">
+    <img src="assets/av-remove-bench_visual.png" width="65%" alt="Six AV-Remove-Bench examples showing video frames and audio spectrograms from recorded scenes, generated samples, and public datasets across sound effects, music, and speech">
+    <p style="margin-top: 8px; text-align: center; font-style: italic;">
+        Representative examples from AV-Remove-Bench. Each example pairs a video frame with an audio spectrogram and a description of the co-occurring sounds.
+    </p>
+</div>
 
 <hr style="border: none; border-top: 3px solid #333; margin: 16px 0;">
 
@@ -207,7 +224,8 @@ TV-AudioRemover achieves state-of-the-art performance on both subjective and obj
     <tr><td align="center">T-A</td><td>UNISON</td><td align="center"><strong>3.63</strong></td><td align="center">2.77</td><td align="center">-2.39</td><td align="center">9.99</td><td align="center">4.27</td><td align="center">3.44</td><td align="center">18.00</td><td align="center">0.78</td></tr>
     <tr><td align="center">VT-A</td><td>SAM Audio</td><td align="center">3.23</td><td align="center">2.42</td><td align="center">3.54</td><td align="center">10.07</td><td align="center">3.70</td><td align="center">3.90</td><td align="center">17.89</td><td align="center">0.93</td></tr>
     <tr><td align="center">VT-A</td><td>MMAudioSep</td><td align="center">3.48</td><td align="center">2.67</td><td align="center">2.98</td><td align="center">10.15</td><td align="center">3.41</td><td align="center">3.94</td><td align="center">23.49</td><td align="center">0.97</td></tr>
-    <tr><td align="center">VT-A</td><td><strong>TV-AudioRemover (Ours)</strong></td><td align="center">3.55</td><td align="center"><strong>3.46</strong></td><td align="center"><strong>6.35</strong></td><td align="center"><strong>10.79</strong></td><td align="center"><strong>4.79</strong></td><td align="center"><strong>3.96</strong></td><td align="center"><strong>27.32</strong></td><td align="center"><strong>0.60</strong></td></tr>
+    <tr><td align="center">VT-A</td><td><strong>TV-AudioRemover (Ours)</strong></td><td align="center">3.55</td><td align="center"><strong>3.46</strong></td><td align="center">6.35</td><td align="center"><strong>10.79</strong></td><td align="center"><strong>4.79</strong></td><td align="center"><strong>3.96</strong></td><td align="center"><strong>27.32</strong></td><td align="center"><strong>0.60</strong></td></tr>
+    <tr><td align="center">VT-A</td><td><strong>TV-AudioRemover-Lite (Ours)</strong></td><td align="center">3.50</td><td align="center">3.20</td><td align="center"><strong>6.92</strong></td><td align="center">10.42</td><td align="center">4.75</td><td align="center">3.72</td><td align="center">25.28</td><td align="center">0.68</td></tr>
   </tbody>
 </table>
 
@@ -255,10 +273,199 @@ We further compare TV-AudioRemover with commercial audio-visual editing systems 
   <tbody>
     <tr><td>Seedance 2.0</td><td align="center">3.36</td><td align="center">2.50</td><td align="center">-5.63</td><td align="center">9.70</td><td align="center">3.17</td><td align="center">3.83</td><td align="center">23.71</td><td align="center">0.58</td></tr>
     <tr><td>Seedance 2.5</td><td align="center">2.85</td><td align="center">2.93</td><td align="center">3.63</td><td align="center">10.59</td><td align="center">4.36</td><td align="center">4.11</td><td align="center"><strong>30.66</strong></td><td align="center"><strong>0.49</strong></td></tr>
+    <tr><td>Seed Audio 1.5</td><td align="center"><strong>4.11</strong></td><td align="center">2.97</td><td align="center">2.80</td><td align="center">10.30</td><td align="center">3.72</td><td align="center">4.16</td><td align="center">25.14</td><td align="center">0.76</td></tr>
     <tr><td>MiniMax H3</td><td align="center">3.30</td><td align="center">2.25</td><td align="center">0.76</td><td align="center">9.97</td><td align="center">3.41</td><td align="center"><strong>4.30</strong></td><td align="center">23.52</td><td align="center">0.64</td></tr>
-    <tr><td><strong>TV-AudioRemover (Ours)</strong></td><td align="center"><strong>3.55</strong></td><td align="center"><strong>3.46</strong></td><td align="center"><strong>6.35</strong></td><td align="center"><strong>10.79</strong></td><td align="center"><strong>4.79</strong></td><td align="center">3.96</td><td align="center">27.32</td><td align="center">0.60</td></tr>
+    <tr><td><strong>TV-AudioRemover (Ours)</strong></td><td align="center">3.55</td><td align="center"><strong>3.46</strong></td><td align="center"><strong>6.35</strong></td><td align="center"><strong>10.79</strong></td><td align="center"><strong>4.79</strong></td><td align="center">3.96</td><td align="center">27.32</td><td align="center">0.60</td></tr>
   </tbody>
 </table>
+
+<hr style="border: none; border-top: 3px solid #333; margin: 16px 0;">
+
+## 🤖 **TV-AudioRemover-Lite (Open-Source Version)**
+
+We release **TV-AudioRemover-Lite**, a lightweight open-source variant that reduces parameter count from **1.04B → 159M** (~85% reduction). In AV-Remove-Bench evaluations, the performance gap vs. the full model is **under 10%** on the vast majority of metrics. Compared with other open-source models, TV-AudioRemover-Lite still ranks among the top performers.
+
+### Model Comparison
+
+**Table: AV-Remove-Bench comparison between TV-AudioRemover and TV-AudioRemover-Lite.**
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" align="left">Model</th>
+      <th colspan="2" align="center">Audio Quality &amp; Separation</th>
+      <th colspan="2" align="center">Target Removal &amp; Preservation</th>
+      <th colspan="2" align="center">Instruction Following &amp; Audio Fidelity</th>
+      <th colspan="2" align="center">Audio-Visual Consistency</th>
+      <th rowspan="2" align="center">Parameters</th>
+      <th rowspan="2" align="center">Average Inference Time (s)</th>
+    </tr>
+    <tr>
+      <th align="center">IS ↑</th>
+      <th align="center">SAJ ↑</th>
+      <th align="center">TSSR ↑</th>
+      <th align="center">PSF ↑</th>
+      <th align="center">Instr. Comp.<sub>a</sub> ↑</th>
+      <th align="center">Fidelity<sub>a</sub> ↑</th>
+      <th align="center">IB-AV ↑</th>
+      <th align="center">DeSync ↓</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>TV-AudioRemover (Full)</strong></td><td align="center"><strong>3.55</strong></td><td align="center"><strong>3.46</strong></td><td align="center">6.35</td><td align="center"><strong>10.79</strong></td><td align="center"><strong>4.79</strong></td><td align="center"><strong>3.96</strong></td><td align="center"><strong>27.32</strong></td><td align="center"><strong>0.60</strong></td><td align="center">1.04 B</td><td align="center">2.07</td></tr>
+    <tr><td><strong>TV-AudioRemover-Lite</strong></td><td align="center">3.50</td><td align="center">3.20</td><td align="center"><strong>6.92</strong></td><td align="center">10.42</td><td align="center">4.75</td><td align="center">3.72</td><td align="center">25.28</td><td align="center">0.68</td><td align="center"><strong>159 M</strong></td><td align="center"><strong>1.24</strong></td></tr>
+  </tbody>
+</table>
+
+**Parameter Efficiency Across Models**
+
+<div align="center">
+    <img src="assets/key-metrics-with-lite.png" width="100%" alt="Model parameter count versus TSSR, PSF, IB-AV, and SAJ on AV-Remove-Bench, including TV-AudioRemover and TV-AudioRemover-Lite">
+    <p style="margin-top: 8px; text-align: center; font-style: italic;">
+        Key metrics versus model parameter count on AV-Remove-Bench. The horizontal axis uses a logarithmic scale; higher is better for all four metrics. Orange stars denote TV-AudioRemover (Full), and dark-red stars denote TV-AudioRemover-Lite.
+    </p>
+</div>
+
+With only **159M parameters**, TV-AudioRemover-Lite reduces model size by approximately **85%** relative to the 1.04B full model while achieving **TSSR 6.92**, **PSF 10.42**, **IB-AV 25.28**, and **SAJ 3.20**. Compared with the full model, it retains competitive performance on most metrics while ranking among the leading methods compared with other evaluated models. Its average inference time is **1.24 s**, compared with **2.07 s** for the full model in the evaluation reported above.
+
+<hr style="border: none; border-top: 3px solid #333; margin: 16px 0;">
+
+## 🧱 **Installation**
+
+### 🔑 **Prerequisites**
+
+- Python 3.10+
+- PyTorch 2.5.1+
+- NVIDIA GPU with a CUDA-compatible driver (recommended)
+- FFmpeg (required for video composition)
+
+### ⚙️ **Environment Setup**
+
+```bash
+# Clone the repository
+git clone https://github.com/PixCtrol/TV-AudioRemover.git
+cd TV-AudioRemover
+
+# Create conda environment
+conda create -n tv-audioremover python=3.10.16
+conda activate tv-audioremover
+
+# Install PyTorch with CUDA 12.1 support
+pip install torch==2.5.1+cu121 torchvision==0.20.1+cu121 torchaudio==2.5.1+cu121 --index-url https://download.pytorch.org/whl/cu121
+
+# Install dependencies and FFmpeg
+pip install -r requirements.txt
+conda install -c conda-forge ffmpeg
+```
+
+### 📦 **Model Weights**
+
+Download the model weights from Hugging Face and put them under `model_weights/`:
+
+```bash
+# Download pretrained weights
+pip install huggingface-hub==0.26.2
+huggingface-cli download YJX-Xiaomi/TV-AudioRemover-Lite --resume-download --local-dir model_weights --local-dir-use-symlinks False
+```
+
+The expected layout is:
+
+```
+model_weights/
+├── model_index.json
+├── weights/
+│   └── tv-audioremover-lite.pth     # TV-AudioRemover-Lite (159M)
+└── ext_weights/
+    ├── v1-44.pth                    # 44.1 kHz VAE + vocoder
+    └── synchformer_state_dict.pth   # audio-visual sync encoder
+```
+
+<hr style="border: none; border-top: 3px solid #333; margin: 16px 0;">
+
+## 🛠 **Quick Start**
+
+### 🎨 **Inference**
+
+```text
+python demo.py --audio PATH --prompt TEXT [OPTIONS]
+
+Options:
+  --variant               TEXT       Model variant. (default: tv-audioremover-lite)
+  --video                 PATH       Optional conditioning video, e.g., after visual object removal. (default: None)
+  --audio                 PATH       Path to the original mixed audio. (required)
+  --prompt                TEXT       Instruction for sound removal or extraction. (required)
+  --duration              FLOAT      Processing duration in seconds. (default: input audio duration)
+  --cfg_strength          FLOAT      Classifier-free guidance strength. (default: 4.5)
+  --num_steps             INT        Number of Euler ODE sampling steps. (default: 25)
+  --output                PATH       Output directory. (default: ./output)
+  --seed                  INT        Random seed. (default: 42)
+  --weights               PATH       Override the main model checkpoint path. (default: None)
+  --skip_video_composite             Skip composing the output video. (default: False)
+  --full_precision                   Use float32 instead of bfloat16. (default: False)
+```
+
+### 📌 **Supported Tasks**
+
+**Target sound removal is the model's primary task.** Target sound extraction is an additional capability enabled by its multi-task training: rather than removing the specified sound and preserving the rest, extraction retains the specified sound while suppressing other sources in the mixture. Both tasks support text-only guidance or joint visual-text guidance through the same inference interface.
+
+| Task | video | audio | prompt |
+| --- | --- | --- | --- |
+| Visual-Text Guided Removal | conditioning video | original mixture (required) | removal instruction (required) |
+| Text-Only Removal | None | original mixture (required) | removal instruction (required) |
+| Visual-Text Guided Extraction | conditioning video | original mixture (required) | extraction instruction (required) |
+| Text-Only Extraction | None | original mixture (required) | extraction instruction (required) |
+
+### 📋 **Usage Examples**
+
+The following examples use the video and mixed audio in [`examples/input/`](examples/input/).
+
+- Visual-Text Guided Sound Removal (primary use case)
+
+```bash
+python demo.py \
+    --video "examples/input/demo1.mp4" \
+    --audio "examples/input/demo1.wav" \
+    --prompt "[DELETE] remove knife chopping sound and keep all other sounds" \
+    --output "./output/visual_removal"
+```
+
+- Text-Only Sound Removal (no conditioning video)
+
+```bash
+python demo.py \
+    --audio "examples/input/demo2.wav" \
+    --prompt "[DELETE] remove dog barking sound and keep all other sounds" \
+    --output "./output/text_removal"
+```
+
+- Visual-Text Guided Sound Extraction
+
+```bash
+python demo.py \
+    --video "examples/input/demo3.mp4" \
+    --audio "examples/input/demo3.wav" \
+    --prompt "[EXTRACT] extract male speaking sound" \
+    --output "./output/visual_extraction"
+```
+
+- Text-Only Sound Extraction (no conditioning video)
+
+```bash
+python demo.py \
+    --audio "examples/input/demo4.wav" \
+    --prompt "[EXTRACT] extract the sound of saxophone" \
+    --output "./output/text_extraction"
+```
+
+Each command writes the processed audio and, when video composition is enabled, a video to its output directory:
+
+| File | Content |
+| --- | --- |
+| `<stem>.flac` | the processed audio for the requested removal or extraction task |
+| `<stem>.mp4` | the video re-composited with the processed audio |
+
+With video input, `<stem>` is the input video's filename stem (e.g., `demo1`).
+In text-only mode, `<stem>` is the input audio's filename stem (e.g., `demo1`).
 
 <hr style="border: none; border-top: 3px solid #333; margin: 16px 0;">
 
@@ -282,7 +489,7 @@ If you find this repository useful, please consider citing our paper:
 
 ## 🙏 **Acknowledgments**
 
-This project uses the following datasets:<br>
+This project and the production of the intro video use the following datasets:<br>
 VGGSound (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="color:#007bff; text-decoration:none;">CC BY 4.0</a>), AudioSet (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="color:#007bff; text-decoration:none;">CC BY 4.0</a>), AVSpeech (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="color:#007bff; text-decoration:none;">CC BY 4.0</a>), Condensed Movies (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="color:#007bff; text-decoration:none;">CC BY 4.0</a>), WavCaps (research-only), ACAVCaps (<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" style="color:#dc3545; text-decoration:none;">CC BY-NC 4.0</a>), MUSIC-AVQA (<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" style="color:#dc3545; text-decoration:none;">CC BY-NC 4.0</a>), and AVSBench (<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" style="color:#dc3545; text-decoration:none;">CC BY-NC 4.0</a>).<br>
 All resources are used for <strong>academic and non-commercial demonstration purposes only</strong>.
 
