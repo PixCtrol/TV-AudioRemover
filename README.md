@@ -20,10 +20,10 @@ If you find this project useful, please consider giving a star ⭐️~
 
 ## 📣 **Updates**
 
-- [x] **[Technical report](https://arxiv.org/abs/2609.25864)** — Released on arXiv with the full method, data construction pipeline, evaluation benchmark, and experimental results.
-- [x] **[Demo Page](https://yjx-research.github.io/TV-AudioRemover/)** — Available with intuitive side-by-side target sound removal comparisons between TV-AudioRemover and all evaluated baseline models.
-- [x] **Inference code** — Released for TV-AudioRemover-Lite (159M), the lightweight open-source variant. See [Installation](#-installation) and [Quick Start](#-quick-start) below.
-- [x] **Model weights (Lite)** — [TV-AudioRemover-Lite](https://huggingface.co/PixCtrol/TV-AudioRemover-Lite) released on Hugging Face (159M parameters, <10% performance gap vs. full model on most metrics).
+- [x] [2026-09] **[Technical report](https://arxiv.org/abs/2609.25864)** — Released on arXiv with the full method, data construction pipeline, evaluation benchmark, and experimental results.
+- [x] [2026-09] **[Demo Page](https://yjx-research.github.io/TV-AudioRemover/)** — Available with intuitive side-by-side target sound removal comparisons between TV-AudioRemover and all evaluated baseline models.
+- [x] [2026-12] **Inference code** — Released for TV-AudioRemover-Lite (159M), the lightweight open-source variant. See [Installation](#-installation) and [Quick Start](#-quick-start) below.
+- [x] [2026-12] **Model weights (Lite)** — [TV-AudioRemover-Lite](https://huggingface.co/PixCtrol/TV-AudioRemover-Lite) released on Hugging Face (159M parameters, <10% performance gap vs. full model on most metrics).
 - [ ] **AV-Remove-Bench** — Coming soon, including the benchmark samples and evaluation protocol.
 
 
