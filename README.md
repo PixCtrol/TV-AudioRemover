@@ -2,7 +2,7 @@
 
 # TV-AudioRemover: Joint Text‑Visual Guided Sound Removal with Multi‑Task Hard‑Mixture Curriculum
 
-**TV-AudioRemover has been accepted by ICLR 2027.**
+**TV-AudioRemover has been accepted to ICLR 2027.**
 
 <p align="center">
   <a href="https://arxiv.org/abs/2609.25864" style="text-decoration:none"><img src="https://img.shields.io/badge/arXiv-2609.25864-b31b1b.svg?logo=arxiv&logoColor=white" alt="arXiv"/></a>
@@ -26,7 +26,7 @@ If you find this project useful, please consider giving a star ⭐️~
 - [x] [2026-09] **[Demo Page](https://yjx-research.github.io/TV-AudioRemover/)** — Available with intuitive side-by-side target sound removal comparisons between TV-AudioRemover and all evaluated baseline models.
 - [x] [2026-12] **Inference code** — Released for TV-AudioRemover-Lite (159M), the lightweight open-source variant. See [Installation](#-installation) and [Quick Start](#-quick-start) below.
 - [x] [2026-12] **Model weights (Lite)** — [TV-AudioRemover-Lite](https://huggingface.co/PixCtrol/TV-AudioRemover-Lite) released on Hugging Face (159M parameters, <10% performance gap vs. full model on most metrics).
-- [x] [2026-12] TV-AudioRemover has been accepted by ICLR 2027.
+- [x] [2026-12] TV-AudioRemover has been accepted to ICLR 2027.
 - [ ] **AV-Remove-Bench** — Coming soon, including the benchmark samples and evaluation protocol.
 
 
