@@ -2,7 +2,7 @@
 
 # TV-AudioRemover: Joint Text‑Visual Guided Sound Removal with Multi‑Task Hard‑Mixture Curriculum
 
-TV-AudioRemover has been accepted by ICLR 2027.
+**TV-AudioRemover has been accepted by ICLR 2027.**
 
 <p align="center">
   <a href="https://arxiv.org/abs/2609.25864" style="text-decoration:none"><img src="https://img.shields.io/badge/arXiv-2609.25864-b31b1b.svg?logo=arxiv&logoColor=white" alt="arXiv"/></a>
